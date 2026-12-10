@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhenyu Wang — Marketing &amp; Digital Media / 市场营销与数字媒体</title>
+<style>
+:root{
+  --ink:#2e4a5c;
+  --ink-soft:#4b6573;
+  --accent:#5d8f7a;
+  --accent-2:#829aa6;
+  --paper:#faf9f6;
+  --card:#ffffff;
+  --line:#e3e6e4;
+  --text:#33444d;
+  --muted:#849095;
+  --sidebar-w:320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html[lang="en"] .zh,html[lang="zh-CN"] .en{display:none}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--paper);color:var(--text);line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+
+/* sidebar */
+.sidebar{
+  width:var(--sidebar-w);flex:0 0 var(--sidebar-w);
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);
+  padding:38px 30px 30px;display:flex;flex-direction:column;gap:26px;
+}
+.monogram{
+  width:76px;height:76px;border-radius:22px;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:700;letter-spacing:1px;
+  position:relative;overflow:hidden;
+}
+.monogram::after{
+  content:"";position:absolute;width:46px;height:46px;border-radius:50%;
+  background:#bcd3c7;bottom:-18px;right:-14px;opacity:.9;
+}
+.monogram span{position:relative;z-index:1}
+.side-name{font-size:23px;font-weight:750;color:var(--ink);line-height:1.25;margin-top:16px}
+.side-role{font-size:13px;color:var(--muted);margin-top:5px}
+.side-role b{color:var(--accent-2);font-weight:600}
+.badge{
+  display:inline-block;font-size:11px;font-weight:650;letter-spacing:.4px;
+  color:var(--ink-soft);background:#eef2ef;border-radius:20px;
+  padding:5px 11px;margin-top:14px;
+}
+.side-block{border-top:1px solid var(--line);padding-top:18px}
+.side-label{
+  font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;
+}
+.contact-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;font-size:12.5px}
+.contact-row svg{flex:0 0 15px;width:15px;height:15px;margin-top:3px;color:var(--accent-2)}
+.contact-row a{word-break:break-all}
+.contact-row a:hover{color:var(--accent)}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-size:11px;font-weight:600;padding:5px 9px;border-radius:7px;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);
+}
+.side-note{font-size:12px;color:var(--muted);line-height:1.7}
+.side-note strong{color:var(--text);font-weight:650}
+.side-foot{margin-top:auto;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+/* main */
+.main{flex:1;min-width:0}
+.hero{
+  position:relative;overflow:hidden;background:var(--paper);color:var(--ink);
+  padding:78px 7vw 84px;
+}
+.hero::before{
+  content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  border:1px solid rgba(46,74,92,.08);right:-90px;top:-160px;
+}
+.hero::after{
+  content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+  background:#dce8e0;opacity:.7;right:16%;bottom:-150px;
+}
+.hero-inner{position:relative;z-index:1;max-width:900px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:22px;
+}
+.eyebrow i{display:block;width:26px;height:2px;background:var(--accent)}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.08;letter-spacing:-1.6px;font-weight:750}
+html[lang="zh-CN"] .hero h1{letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{font-size:16px;color:var(--muted);max-width:620px;margin-top:20px;line-height:1.8}
+.hero-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hstat{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px 18px;min-width:140px;
+}
+.hstat b{display:block;font-size:24px;letter-spacing:-.5px;color:var(--ink)}
+.hstat b span{color:var(--accent)}
+.hstat small{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;
+  padding:11px 19px;border-radius:9px;transition:transform .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+
+/* tabs */
+.tabs{
+  position:sticky;top:0;z-index:20;display:flex;gap:4px;flex-wrap:wrap;align-items:center;
+  background:rgba(250,249,246,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:12px 7vw;
+}
+.tab{
+  font-size:12.5px;font-weight:650;color:var(--muted);
+  padding:7px 14px;border-radius:8px;transition:background .18s,color .18s;
+}
+.tab:hover{color:var(--ink);background:#eef2ef}
+.tab.active{background:var(--ink);color:#fff}
+.lang-switch{margin-left:auto;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px}
+.lang-switch button{
+  font-size:11px;font-weight:650;padding:4px 10px;border-radius:6px;
+  color:var(--muted);border:0;background:transparent;cursor:pointer;
+}
+.lang-switch button.on{background:var(--ink);color:#fff}
+.lang-switch button:hover{color:var(--ink)}
+
+.content{padding:54px 7vw 80px;max-width:1080px}
+.sec{margin-bottom:62px;scroll-margin-top:76px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.sec.in{opacity:1;transform:none}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sec-num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.sec-head h2{font-size:25px;letter-spacing:-.5px;color:var(--ink);font-weight:720}
+.sec-head i{flex:1;height:1px;background:var(--line)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.about-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;
+}
+.about-card .ic{
+  width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:#eef2ef;color:var(--accent);margin-bottom:14px;
+}
+.about-card h3{font-size:15px;color:var(--ink);font-weight:680;margin-bottom:7px}
+.about-card p{font-size:13px;color:var(--muted);line-height:1.75}
+.about-lead{
+  background:#f1f5f2;color:var(--text);border-radius:14px;padding:26px 28px;margin-bottom:16px;
+  font-size:15px;line-height:1.85;
+}
+.about-lead strong{color:var(--ink)}
+
+/* timeline + cards */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:24px}
+.tl-item::before{
+  content:"";position:absolute;left:-31px;top:26px;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--paper);
+}
+.job{
+  background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;
+  transition:transform .2s,border-color .2s;
+}
+.job:hover{transform:translateY(-3px);border-color:#c5d6cc}
+.job-top{padding:22px 24px 18px;border-bottom:1px solid var(--line);position:relative}
+.job-top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent-2)}
+.job:nth-child(1) .job-top::before{background:var(--accent)}
+.job-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.job-meta h3{font-size:17px;color:var(--ink);font-weight:700}
+.job-meta .date{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.job-sub{font-size:12.5px;color:var(--accent-2);font-weight:600;margin-top:4px}
+.job-body{padding:20px 24px 24px}
+.metric-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.metric{
+  background:var(--paper);border-radius:9px;padding:9px 13px;min-width:104px;
+}
+.metric b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.4px}
+.metric span{font-size:10.5px;color:var(--muted)}
+.point{display:flex;gap:11px;margin-bottom:14px;font-size:13px;line-height:1.75;color:var(--text)}
+.point:last-child{margin-bottom:0}
+.point b{color:var(--ink);font-weight:650}
+.point .dot{flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:9px}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.edu{
+  background:var(--card);border:1px solid var(--line);border-radius:15px;padding:24px;
+  border-top:4px solid var(--accent-2);
+}
+.edu.current{border-top-color:var(--accent)}
+.edu .date{font-size:11.5px;color:var(--muted);font-weight:600}
+.edu h3{font-size:17px;color:var(--ink);font-weight:700;margin:8px 0 4px}
+.edu .major{font-size:13px;color:var(--accent-2);font-weight:600;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:10.5px;padding:4px 8px;border-radius:6px;background:var(--paper);color:var(--muted)}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skill-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px}
+.skill-card h3{font-size:14px;color:var(--ink);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.skill-card h3::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--accent)}
+.skill-card ul{list-style:none;font-size:12.5px;color:var(--muted);line-height:1.9}
+.skill-card li b{color:var(--text);font-weight:650}
+.bar{height:5px;background:var(--paper);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent-2);border-radius:4px}
+
+footer{
+  border-top:1px solid var(--line);padding:26px 7vw 34px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted);
+}
+footer a{color:var(--accent-2);font-weight:650}
+
+@media(max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;padding:28px 24px;gap:20px}
+  .side-foot{margin-top:0}
+  .hero{padding:56px 24px 60px}
+  .tabs{padding:10px 24px}
+  .lang-switch{margin-left:0}
+  .content{padding:40px 24px 60px}
+  footer{padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div>
+    <div class="monogram"><span>ZW</span></div>
+    <div class="side-name">Zhenyu Wang</div>
+    <div class="side-role">
+      <span class="en">Marketing · <b>Digital media</b> · CRM</span>
+      <span class="zh">市场营销 · <b>数字媒体</b> · 客户关系管理</span>
+    </div>
+    <span class="badge"><span class="en">Hong Kong NOL holder</span><span class="zh">香港 NOL 持有者</span></span>
+  </div>
+
+  <div class="side-block">
+    <div class="side-label"><span class="en">Contact</span><span class="zh">联系方式</span></div>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <a href="mailto:iriswang0521@163.com">iriswang0521@163.com</a>
+    </div>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+      <span><span class="en">Phone &amp; WeChat: </span><span class="zh">手机 / 微信：</span>15151494548</span>
+    </div>
+  </div>
+
+  <div class="side-block">
+    <div class="side-label"><span class="en">Core toolkit</span><span class="zh">核心工具</span></div>
+    <div class="tag-cloud">
+      <span class="tag">Python / Pandas</span>
+      <span class="tag"><span class="en">Excel &amp; BI</span><span class="zh">Excel 与 BI</span></span>
+      <span class="tag">Figma</span>
+      <span class="tag">Canva</span>
+      <span class="tag"><span class="en">Xiumi</span><span class="zh">秀米</span></span>
+      <span class="tag"><span class="en">Jianying</span><span class="zh">剪映</span></span>
+      <span class="tag"><span class="en">Xiaohongshu</span><span class="zh">小红书</span></span>
+      <span class="tag">TikTok</span>
+    </div>
+  </div>
+
+  <div class="side-block">
+    <div class="side-label"><span class="en">Languages</span><span class="zh">语言能力</span></div>
+    <div class="side-note">
+      <strong>IELTS 6.5.</strong>
+      <span class="en">Three years of overseas study in an English-speaking environment; English as a working language for business communication and email.</span>
+      <span class="zh">三年英语环境留学经历，可熟练使用英语进行商务沟通与邮件往来。</span>
+    </div>
+  </div>
+
+  <div class="side-foot">
+    <span class="en">Portfolio · Built as a single self-contained page</span>
+    <span class="zh">个人作品集 · 单文件自包含页面</span>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow"><i></i>
+        <span class="en">Marketing · Data · Storytelling</span>
+        <span class="zh">市场营销 · 数据 · 内容叙事</span>
+      </div>
+      <h1>
+        <span class="en">Hi, I'm <em>Zhenyu.</em><br>I turn insight into growth.</span>
+        <span class="zh">你好，我是<em>真语。</em><br>让洞察驱动增长。</span>
+      </h1>
+      <p class="hero-lead">
+        <span class="en">Marketing and digital media graduate building campaigns at the intersection of data, content and community — from CRM mechanics in mini-programs to media strategy and brand operations.</span>
+        <span class="zh">市场营销与数字媒体背景，专注于数据、内容与社群交汇处的营销实践——从小程序的 CRM 机制设计，到媒介策略与品牌运营。</span>
+      </p>
+      <div class="hero-stats">
+        <div class="hstat"><b><span>+</span>21%</b><small><span class="en">new-customer spend</span><span class="zh">新客消费额</span></small></div>
+        <div class="hstat"><b>15,000<span>+</span></b><small><span class="en">single-day participants</span><span class="zh">单日参与人数</span></small></div>
+        <div class="hstat"><b><span>+</span>24.7%</b><small><span class="en">private-domain UV</span><span class="zh">私域推送 UV</span></small></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#experience"><span class="en">View experience ↓</span><span class="zh">查看经历 ↓</span></a>
+        <a class="btn btn-ghost" href="mailto:iriswang0521@163.com"><span class="en">Get in touch ↗</span><span class="zh">联系我 ↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <a class="tab active" href="#about"><span class="en">About</span><span class="zh">关于</span></a>
+    <a class="tab" href="#experience"><span class="en">Experience</span><span class="zh">实习经历</span></a>
+    <a class="tab" href="#education"><span class="en">Education</span><span class="zh">教育背景</span></a>
+    <a class="tab" href="#skills"><span class="en">Skills</span><span class="zh">专业技能</span></a>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+      <button type="button" class="on" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+  </nav>
+
+  <div class="content">
+
+    <section class="sec" id="about">
+      <div class="sec-head"><span class="sec-num">01</span><h2><span class="en">About</span><span class="zh">关于我</span></h2><i></i></div>
+      <div class="about-lead">
+        <span class="en">I'm a marketing student at <strong>The University of Hong Kong</strong>, coming from a digital media and culture background at <strong>King's College London</strong>. My work spans CRM campaigns, media planning and brand operations — with a habit of grounding every creative decision in data.</span>
+        <span class="zh">目前就读于<strong>香港大学</strong>市场营销专业，本科毕业于<strong>伦敦国王学院</strong>数字媒体与文化专业。我的实践横跨 CRM 活动、媒介策划与品牌运营，并习惯用数据支撑每一个创意决策。</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg></div>
+          <h3><span class="en">Data-driven</span><span class="zh">数据驱动</span></h3>
+          <p><span class="en">Using BI dashboards, Python and A/B testing to find the mechanism behind better conversion — not just the next creative idea.</span><span class="zh">借助 BI 看板、Python 与 A/B 测试找到提升转化的机制，而不只是想出下一个创意。</span></p>
+        </div>
+        <div class="about-card">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+          <h3><span class="en">Cross-functional</span><span class="zh">跨部门协作</span></h3>
+          <p><span class="en">Coordinating brand, supply chain, design and operations teams to take campaigns from brief to live execution.</span><span class="zh">协调品牌、供应链、设计与运营团队，推动活动从简报走向落地执行。</span></p>
+        </div>
+        <div class="about-card">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3><span class="en">Platform-native</span><span class="zh">平台原生</span></h3>
+          <p><span class="en">Fluent in the algorithms and trends of Xiaohongshu, Douyin, Weibo, Instagram and TikTok — and in building content that travels.</span><span class="zh">熟悉小红书、抖音、微博、Instagram 与 TikTok 的算法和趋势，也懂得如何让内容被传播。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="experience">
+      <div class="sec-head"><span class="sec-num">02</span><h2><span class="en">Experience</span><span class="zh">实习经历</span></h2><i></i></div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <article class="job">
+            <div class="job-top">
+              <div class="job-meta">
+                <h3><span class="en">Tim Hortons (Tims China) · CRM Intern</span><span class="zh">Tim Hortons（Tims 中国）· CRM 实习生</span></h3>
+                <span class="date"><span class="en">May 2026 – Jul 2026</span><span class="zh">2026年5月 – 7月</span></span>
+              </div>
+              <div class="job-sub">
+                <span class="en">Campaign planning, user insights, private-domain growth</span>
+                <span class="zh">活动策划、用户洞察、私域增长</span>
+              </div>
+            </div>
+            <div class="job-body">
+              <div class="metric-row">
+                <div class="metric"><b>15,000+</b><span><span class="en">participants in one day</span><span class="zh">单日参与人数</span></span></div>
+                <div class="metric"><b>+21%</b><span><span class="en">weekly new-customer spend</span><span class="zh">新客周消费额</span></span></div>
+                <div class="metric"><b>+8%</b><span><span class="en">nationwide daily sales</span><span class="zh">全国日均销售</span></span></div>
+                <div class="metric"><b>+24.7%</b><span><span class="en">average UV per push</span><span class="zh">单次推送平均 UV</span></span></div>
+              </div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">End-to-end campaign execution.</span><span class="zh">端到端活动执行。</span></b>
+                <span class="en">Built CRM plans from headquarters strategy and coordinated Brand, Supply Chain, Design and Operations across mini-program and POS campaigns, including the Children's Day Extra-Large Cup and Grape Twist Lucky Draw.</span>
+                <span class="zh">根据总部策略制定 CRM 营销方案，协调品牌、供应链、设计与运营团队，落地小程序与 POS 活动，包括儿童节超大杯和葡萄扭扭幸运抽奖。</span>
+              </div></div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Insight-led mechanisms.</span><span class="zh">洞察驱动的机制设计。</span></b>
+                <span class="en">Used BI data on students' purchase frequency, average order value and daypart preferences to shape the Tims Student Card; led the Bao Bao Card bundle with A/B testing and bundle optimization.</span>
+                <span class="zh">借助 BI 数据分析大学生购买频次、客单价与时段偏好，设计 Tims 学生卡；通过 A/B 测试与套餐优化主导推出「宝宝卡」套餐。</span>
+              </div></div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Content &amp; channel optimization.</span><span class="zh">内容与渠道优化。</span></b>
+                <span class="en">Produced weekly service-notification copy and visual briefs for private-domain communications; value-proposition and theme optimization lifted UV by 24.7% and CTR by 15.1%.</span>
+                <span class="zh">撰写私域触达的每周服务通知文案与视觉简报；通过价值主张与主题优化，推送 UV 提升 24.7%，点击率提升 15.1%。</span>
+              </div></div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Performance iteration.</span><span class="zh">效果复盘与迭代。</span></b>
+                <span class="en">Tracked coupon claims, redemptions, revenue, AOV and discount rate; validated the optimal "Buy One, Get One + 20% Off / 7-day validity" mechanism in line with the brand's discount-reduction direction.</span>
+                <span class="zh">持续跟踪优惠券领取、核销、日均收入、客单价与折扣率；在品牌降低折扣的大方向下，验证并落地最优的「买一赠一 + 8折 / 7天有效」转化机制。</span>
+              </div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tl-item">
+          <article class="job">
+            <div class="job-top">
+              <div class="job-meta">
+                <h3><span class="en">Publicis Groupe · Media Planning</span><span class="zh">阳狮集团 · 媒介策划</span></h3>
+                <span class="date"><span class="en">May 2025 – Aug 2025</span><span class="zh">2025年5月 – 8月</span></span>
+              </div>
+              <div class="job-sub">
+                <span class="en">Competitor analysis, content data, market research</span>
+                <span class="zh">竞品分析、内容数据、市场研究</span>
+              </div>
+            </div>
+            <div class="job-body">
+              <div class="metric-row">
+                <div class="metric"><b>10+</b><span><span class="en">weekly reports</span><span class="zh">每周分析报告</span></span></div>
+                <div class="metric"><b>+20%</b><span><span class="en">seeding engagement</span><span class="zh">种草内容互动</span></span></div>
+                <div class="metric"><b>+30%</b><span><span class="en">processing efficiency</span><span class="zh">处理效率</span></span></div>
+              </div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Competitor analysis.</span><span class="zh">竞品分析。</span></b>
+                <span class="en">Monitored FMCG brands including Milkground and delivered 10+ weekly reports covering e-commerce content, brand communications and social seeding to inform media investment.</span>
+                <span class="zh">监测包括妙可蓝多在内的快消品牌，产出 10+ 份周报，覆盖电商内容、品牌传播与社交种草策略，为媒介投放提供依据。</span>
+              </div></div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Data analysis.</span><span class="zh">数据分析。</span></b>
+                <span class="en">Consolidated multi-source data and compared content formats; found scenario-based social seeding drove 20%+ higher engagement than basic image-and-text posts. Rebuilt the team's Excel workflow for a 30% efficiency gain.</span>
+                <span class="zh">整合多源数据并对比不同内容形式；发现场景化社交种草内容的互动率比基础图文高 20% 以上。重建团队 Excel 处理流程，效率提升 30%。</span>
+              </div></div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Market research.</span><span class="zh">市场研究。</span></b>
+                <span class="en">Tracked social topics and trends, identified reusable marketing angles and presented findings in PowerPoint to support client communication strategy.</span>
+                <span class="zh">追踪社交话题与趋势，提炼可复用的营销角度，并以 PowerPoint 汇报支持客户优化传播策略。</span>
+              </div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tl-item">
+          <article class="job">
+            <div class="job-top">
+              <div class="job-meta">
+                <h3><span class="en">New Oriental · Brand Operations Intern</span><span class="zh">新东方 · 品牌运营实习生</span></h3>
+                <span class="date"><span class="en">May 2024 – Aug 2024</span><span class="zh">2024年5月 – 8月</span></span>
+              </div>
+              <div class="job-sub">
+                <span class="en">Events, integrated marketing, social account launch</span>
+                <span class="zh">活动执行、整合营销、社媒账号搭建</span>
+              </div>
+            </div>
+            <div class="job-body">
+              <div class="metric-row">
+                <div class="metric"><b>400+</b><span><span class="en">event participants</span><span class="zh">活动参与人数</span></span></div>
+                <div class="metric"><b>5,900/h</b><span><span class="en">peak location exposure</span><span class="zh">重点点位峰值曝光</span></span></div>
+                <div class="metric"><b>1,000+</b><span><span class="en">views per post</span><span class="zh">单篇笔记浏览</span></span></div>
+              </div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Project management.</span><span class="zh">项目管理。</span></b>
+                <span class="en">Supported end-to-end delivery of 10+ offline brand events as liaison between platform partners, design, marketing and vendors; delivered 8 children's public-welfare trips with 400+ participants.</span>
+                <span class="zh">作为品牌接口人协调平台方、设计、市场与外部供应商，支持 10+ 场线下品牌活动全流程执行；完成 8 场儿童公益行，累计 400+ 人参与。</span>
+              </div></div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Event planning.</span><span class="zh">活动策划。</span></b>
+                <span class="en">Contributed to a metro art exhibition through on-site research, footfall counts and promotional copy; key locations reached 5,900 visits per hour.</span>
+                <span class="zh">参与地铁艺术展整合营销项目，通过实地调研、人流量统计与文案撰写扩大品牌声量，重点点位达每小时 5,900 人次曝光。</span>
+              </div></div>
+              <div class="point"><i class="dot"></i><div>
+                <b><span class="en">Account launch.</span><span class="zh">账号从 0 到 1。</span></b>
+                <span class="en">Built the Xiaohongshu account from 0 to 1 during the summer public-welfare project — visual layout, cover design and copywriting — with 1,000+ views on individual posts.</span>
+                <span class="zh">在暑期儿童公益项目中独立完成小红书账号从 0 到 1 的搭建，包括视觉布局、封面设计与文案，单篇笔记浏览 1,000+。</span>
+              </div></div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="sec" id="education">
+      <div class="sec-head"><span class="sec-num">03</span><h2><span class="en">Education</span><span class="zh">教育背景</span></h2><i></i></div>
+      <div class="edu-grid">
+        <div class="edu current">
+          <div class="date"><span class="en">Sep 2026 – Jun 2027 · In progress</span><span class="zh">2026年9月 – 2027年6月 · 在读</span></div>
+          <h3><span class="en">The University of Hong Kong</span><span class="zh">香港大学</span></h3>
+          <div class="major"><span class="en">Marketing</span><span class="zh">市场营销</span></div>
+          <div class="chips">
+            <span class="chip"><span class="en">Marketing Management</span><span class="zh">营销管理</span></span>
+            <span class="chip"><span class="en">Consumer Insights</span><span class="zh">消费者洞察</span></span>
+            <span class="chip"><span class="en">Applied Market Research &amp; Metrics</span><span class="zh">应用市场研究与指标</span></span>
+            <span class="chip"><span class="en">Digital Marketing</span><span class="zh">数字营销</span></span>
+          </div>
+        </div>
+        <div class="edu">
+          <div class="date"><span class="en">Sep 2023 – Jun 2026</span><span class="zh">2023年9月 – 2026年6月</span></div>
+          <h3><span class="en">King's College London</span><span class="zh">伦敦国王学院</span></h3>
+          <div class="major"><span class="en">Digital Media &amp; Culture</span><span class="zh">数字媒体与文化</span></div>
+          <div class="chips">
+            <span class="chip"><span class="en">Digital Management</span><span class="zh">数字管理</span></span>
+            <span class="chip"><span class="en">New Media Theory</span><span class="zh">新媒体理论</span></span>
+            <span class="chip"><span class="en">Digital Design</span><span class="zh">数字设计</span></span>
+            <span class="chip"><span class="en">Digital Programming</span><span class="zh">数字编程</span></span>
+            <span class="chip"><span class="en">Digital Storytelling</span><span class="zh">数字叙事</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="skills">
+      <div class="sec-head"><span class="sec-num">04</span><h2><span class="en">Skills</span><span class="zh">专业技能</span></h2><i></i></div>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <h3><span class="en">Data &amp; analytics</span><span class="zh">数据分析</span></h3>
+          <ul>
+            <li><b>Python (Pandas)</b> — <span class="en">user data processing, trend and pivot analysis</span><span class="zh">用户数据处理、趋势与透视分析</span></li>
+            <li><b>Excel</b> — <span class="en">VLOOKUP, PivotTables</span><span class="zh">VLOOKUP、数据透视表</span></li>
+            <li><b><span class="en">BI dashboards</span><span class="zh">BI 看板</span></b> — <span class="en">metrics tracking and performance review</span><span class="zh">指标追踪与效果复盘</span></li>
+          </ul>
+          <div class="bar"><i style="width:88%"></i></div>
+        </div>
+        <div class="skill-card">
+          <h3><span class="en">Design &amp; interactive</span><span class="zh">设计与交互</span></h3>
+          <ul>
+            <li><b>Figma</b> — <span class="en">visual specifications and material briefs</span><span class="zh">视觉规范与物料简报</span></li>
+            <li><b><span class="en">Canva · Xiumi</span><span class="zh">Canva · 秀米</span></b> — <span class="en">fast visual production</span><span class="zh">快速视觉产出</span></li>
+            <li><b><span class="en">Jianying</span><span class="zh">剪映</span></b> — <span class="en">short-form video editing</span><span class="zh">短视频剪辑</span></li>
+          </ul>
+          <div class="bar"><i style="width:82%"></i></div>
+        </div>
+        <div class="skill-card">
+          <h3><span class="en">Platforms &amp; content</span><span class="zh">平台与内容</span></h3>
+          <ul>
+            <li><b><span class="en">Xiaohongshu · Douyin · Weibo</span><span class="zh">小红书 · 抖音 · 微博</span></b></li>
+            <li><b>Instagram · TikTok</b></li>
+            <li><span class="en">Content planning and high-performing content development</span><span class="zh">内容策划与高表现内容创作</span></li>
+          </ul>
+          <div class="bar"><i style="width:90%"></i></div>
+        </div>
+        <div class="skill-card">
+          <h3><span class="en">Languages</span><span class="zh">语言</span></h3>
+          <ul>
+            <li><b><span class="en">English</span><span class="zh">英语</span></b> — <span class="en">IELTS 6.5; working language for business communication</span><span class="zh">IELTS 6.5，可用于商务沟通</span></li>
+            <li><b><span class="en">Mandarin Chinese</span><span class="zh">中文普通话</span></b> — <span class="en">native</span><span class="zh">母语</span></li>
+            <li><span class="en">Three years of overseas study in an English-speaking environment</span><span class="zh">三年英语环境留学经历</span></li>
+          </ul>
+          <div class="bar"><i style="width:76%"></i></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+</div>
+
+<footer>
+  <span>
+    <span class="en">© 2026 Zhenyu Wang · Marketing &amp; digital media</span>
+    <span class="zh">© 2026 Zhenyu Wang · 市场营销与数字媒体</span>
+  </span>
+  <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><span class="en">Back to top ↑</span><span class="zh">回到顶部 ↑</span></a>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var buttons=Array.prototype.slice.call(document.querySelectorAll('.lang-switch button'));
+  function apply(lang){
+    root.lang=(lang==='zh')?'zh-CN':'en';
+    buttons.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang);});
+    try{localStorage.setItem('zw-portfolio-lang',lang);}catch(e){}
+  }
+  var saved='en';
+  try{saved=localStorage.getItem('zw-portfolio-lang')||'en';}catch(e){}
+  apply(saved);
+  buttons.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});});
+
+  var secs=Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function reveal(){
+    secs.forEach(function(s){
+      if(s.getBoundingClientRect().top<window.innerHeight*0.88) s.classList.add('in');
+    });
+  }
+  function activate(){
+    var best=null,bestDist=Infinity;
+    secs.forEach(function(s){
+      var d=Math.abs(s.getBoundingClientRect().top-100);
+      if(d<bestDist){bestDist=d;best=s;}
+    });
+    if(!best) return;
+    tabs.forEach(function(t){t.classList.toggle('active',t.getAttribute('href')==='#'+best.id);});
+  }
+  window.addEventListener('scroll',function(){reveal();activate();},{passive:true});
+  reveal();activate();
+})();
+</script>
+</body>
+</html>
